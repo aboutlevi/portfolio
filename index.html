@@ -166,6 +166,58 @@ footer { text-align: center; color: var(--muted); padding-block: 40px 140px; fon
   html { scroll-behavior: auto; }
   .sway, .badge-logo .spin { animation: none; }
 }
+
+/* Correctif robuste : un élément hidden ne doit jamais être affiché par une règle de layout. */
+[hidden], .menu[hidden] { display: none !important; }
+.menu:not([hidden]) { display: grid !important; }
+
+/* Mise en page compacte pour les petits écrans. */
+@media (max-width: 600px) {
+  html { font-size: 15px; }
+  body { font-size: 1rem; line-height: 1.5; }
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  header.top .wrap { gap: 12px; }
+  .badge-logo { width: 58px; height: 58px; }
+  .glass { width: 48px; height: 48px; }
+  .glass-row { gap: 8px; }
+  .hero { padding-block: 12px 24px; }
+  .avatar { width: 104px; height: 104px; margin-bottom: 14px; border-width: 4px; }
+  .kicker { font-size: clamp(1rem, 4.8vw, 1.35rem); margin-bottom: 9px; }
+  h1 { font-size: clamp(1.8rem, 8vw, 2.55rem); line-height: 1.08; margin-bottom: 18px; }
+  .lead { font-size: 1rem; line-height: 1.55; max-width: 36ch; }
+  .more { font-size: 1rem; }
+  .chant { margin: 30px 0 26px; }
+  .chant p { font-size: clamp(1.25rem, 6.3vw, 1.8rem); }
+  section.sec { padding-block: 28px 6px; scroll-margin-top: 10px; }
+  h2 { font-size: clamp(1.45rem, 6.5vw, 2rem); margin-bottom: 14px; }
+  .card { padding: 15px 16px; border-radius: 19px; }
+  .card + .card { margin-top: 12px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .label { font-size: .78rem; }
+  .value { font-size: clamp(1rem, 4.8vw, 1.3rem); }
+  h3 { font-size: 1rem; }
+  .head { gap: 7px 10px; }
+  .pill { font-size: .65rem; padding: 6px 9px; }
+  ul.list { gap: 7px; }
+  .chip { font-size: .85rem; padding: 3px 10px; margin: 0 4px 6px 0; }
+  .lrow { grid-template-columns: minmax(0, 1fr) auto 2.2rem; gap: 6px; font-size: .88rem; }
+  .meter { gap: 2px; }
+  .meter i { width: 10px; height: 8px; }
+  .cta { right: 12px; bottom: 12px; padding: 13px 18px; font-size: .85rem; }
+  footer { padding-block: 28px 90px; }
+}
+@media (max-width: 360px) {
+  html { font-size: 14px; }
+  .wrap { padding-left: 11px; padding-right: 11px; }
+  .card { padding: 13px; }
+  .lrow { grid-template-columns: minmax(0, 1fr) auto 1.9rem; }
+}
+
 </style>
 
 </head>
@@ -435,14 +487,31 @@ footer { text-align: center; color: var(--muted); padding-block: 40px 140px; fon
   /* Menu */
   var menu = document.getElementById('menu'), mb = document.getElementById('menubtn');
   function openMenu(o) {
-    menu.hidden = !o;
-    mb.setAttribute('aria-expanded', String(o));
-    document.body.style.overflow = o ? 'hidden' : '';
+    var show = Boolean(o);
+    if (show) {
+      menu.removeAttribute('hidden');
+      menu.setAttribute('aria-hidden', 'false');
+      menu.inert = false;
+    } else {
+      menu.setAttribute('hidden', '');
+      menu.setAttribute('aria-hidden', 'true');
+      menu.inert = true;
+    }
+    mb.setAttribute('aria-expanded', String(show));
+    document.body.style.overflow = show ? 'hidden' : '';
   }
-  mb.addEventListener('click', function () { openMenu(true); });
+  openMenu(false);
+  mb.addEventListener('click', function () { openMenu(menu.hasAttribute('hidden')); });
   document.getElementById('close').addEventListener('click', function () { openMenu(false); });
-  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { openMenu(false); }); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape') openMenu(false); });
+  menu.addEventListener('click', function (e) {
+    if (e.target === menu) openMenu(false);
+  });
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { openMenu(false); });
+  });
+  addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !menu.hasAttribute('hidden')) openMenu(false);
+  });
 
   /* Language meters */
   document.querySelectorAll('.meter').forEach(function (m) {
