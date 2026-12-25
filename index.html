@@ -81,7 +81,7 @@ a { color: inherit; }
 .menu a:nth-child(2n) { color: var(--teal); }
 .menu a:hover { color: var(--orange); }
 .menu[hidden] { display: none; }
-.menu .close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(18px, env(safe-area-inset-right, 0px)); }
+.menu .close { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(18px, env(safe-area-inset-right, 0px)); pointer-events: auto; touch-action: manipulation; }
 
 /* Hero */
 .hero { text-align: center; padding-block: 18px 40px; }
@@ -502,7 +502,17 @@ footer { text-align: center; color: var(--muted); padding-block: 40px 140px; fon
   }
   openMenu(false);
   mb.addEventListener('click', function () { openMenu(menu.hasAttribute('hidden')); });
-  document.getElementById('close').addEventListener('click', function () { openMenu(false); });
+  var closeBtn = document.getElementById('close');
+  /* Capture the close action before any other menu handler. */
+  closeBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openMenu(false);
+  }, true);
+  closeBtn.addEventListener('pointerup', function (e) {
+    e.preventDefault();
+    openMenu(false);
+  });
   menu.addEventListener('click', function (e) {
     if (e.target === menu) openMenu(false);
   });
