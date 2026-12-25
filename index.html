@@ -1,252 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Antoine ESSE</title>
-    <!-- Lien CSS Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
-    <!-- Ton propre fichier CSS -->
-    <link rel="stylesheet" href="Style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f4ee">
+<meta name="description" content="Portfolio professionnel d'Antoine Esse : technicien en santé animale, auxiliaire vétérinaire, directeur de gestion et mentor EasyBos.">
+<title>Antoine Esse — Santé animale & production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-    <!-- Header avec navigation -->
-    <header class="bg-dark text-white">
-        <nav class="navbar navbar-expand-lg navbar-dark">
-            <div class="container">
-                <a class="navbar-brand" href="#home">Mon Portfolio</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item"><a class="nav-link" href="#home">Accueil</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#about">À propos</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#projects">Projets</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Section d'accueil -->
-    <section id="home" class="hero text-center bg-light py-5">
-        <div class="container">
-            <h1 class="display-4">Antoine Esse</h1>
-            <h2 class="text-primary">Spécialiste en Production et Santé Animale</h2>
-            <p class="lead">Bienvenue sur mon portfolio ! Découvrez mon parcours, mes projets et mes compétences.</p>
-            <a href="#diploma" class="btn btn-primary btn-lg">Voir le CV</a>
-        </div>
-    </section>
-
-    <!-- Section À propos -->
-    <section id="about" class="about py-5 bg-white">
-        <div class="container">
-            <h2 class="text-center mb-4">À propos de moi</h2>
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <p>Je suis Antoine, diplômé en Production et Santé Animale avec un DEAT obtenu en 2021. Passionné par l'élevage durable et le bien-être animal, j’ai travaillé sur divers projets visant à optimiser la gestion des troupeaux et à réduire les maladies animales.</p>
-                    <p>Mon expertise inclut la gestion de la santé des animaux, l'élevage durable et l'optimisation des ressources agricoles.</p>
-                </div>
-                <div class="col-md-6">
-                    <img src="images/photo.jpg" alt="Antoine Esse" class="img-fluid rounded">
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Section Diplômes-->
-    <section id="diploma" class="diploma py-5">
-    <div class="container">
-        <h2 class="text-center mb-4">Diplômes</h2>
-        <ul class="list-group">
-            <li class="list-group-item"><i class="bi bi-mortarboard text-primary"></i> Baccalauréat Professionnel en Santé Animale et Agrostologie - Lycée Technique Agricole BSAA, Bénin (2021)</li>
-        </ul>
-    </div>
-</section>
-<!--  Section expérience professionnelle-->
-	
-<section id="experience" class="experience py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-4">Expérience Professionnelle</h2>
-        <div class="accordion" id="experienceAccordion">
-            <!-- Expérience 1 -->
-            <div class="accordion-item">
-                <h2 class="accordion-header" id="headingOne">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                        Technicien en Santé en Cuniculture - AFRIK'SLAPIN (2023 - En cours)
-                    </button>
-                </h2>
-                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#experienceAccordion">
-                    <div class="accordion-body">
-                        <ul class="list-group">
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Soins et suivi sanitaire des lapins.</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Formation et encadrement d'éleveurs.</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Introduction de techniques innovantes ayant permis une augmentation de 30 % de la productivité.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Expérience 2 -->
-            <div class="accordion-item">
-                <h2 class="accordion-header" id="headingTwo">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                        Formation en Pilotage avec la Méthode EasyBos - CAEI (2024)
-                    </button>
-                </h2>
-                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#experienceAccordion">
-                    <div class="accordion-body">
-                        <ul class="list-group">
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Renforcement des capacités des éleveurs.</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Conseil et mentorat sur les pratiques d'élevage.</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Développement d'un réseau professionnel pour l'amélioration de la productivité.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Expérience 3 -->
-            <div class="accordion-item">
-                <h2 class="accordion-header" id="headingThree">
-                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                        Auxiliaire Vétérinaire - Clinique Lécabel (2019 - 2022)
-                    </button>
-                </h2>
-                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#experienceAccordion">
-                    <div class="accordion-body">
-                        <ul class="list-group">
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Assistance vétérinaire et gestion des soins courants.</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Identification et traitement des maladies animales.</li>
-                            <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Gestion des dossiers médicaux des élevages.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <!-- Section Projets -->
-    <section id="projects" class="projects py-5 bg-light">
-        <div class="container">
-            <h2 class="text-center mb-4">Mes Compétences</h2>
-            <section id="skills" class="skills py-5">
-    <div class="container">
-        <h2 class="text-center mb-4">Compétences</h2>
-        <div class="row">
-            <!-- Soft Skills -->
-            <div class="col-md-6 mb-4">
-                <h3 class="text-center">Soft Skills</h3>
-                <ul class="list-group">
-                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Esprit d'équipe</li>
-                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Rigoureux</li>
-                    <li class="list-group-item"><i class="bi bi-check-circle-fill text-success"></i> Organisé</li>
-                </ul>
-            </div>
-            <!-- Hard Skills -->
-            <div class="col-md-6 mb-4">
-                <h3 class="text-center">Hard Skills</h3>
-                <ul class="list-group">
-                    <li class="list-group-item"><i class="bi bi-tools text-primary"></i> Analyse des performances d'élevage</li>
-                    <li class="list-group-item"><i class="bi bi-tools text-primary"></i> Alimentation animale</li>
-                    <li class="list-group-item"><i class="bi bi-tools text-primary"></i> Technique de vaccination</li>
-                    <li class="list-group-item"><i class="bi bi-tools text-primary"></i> Logiciels de gestion de troupeaux (Livestocked)</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Section Réalisations -->
-<section id="realizations" class="realizations">
-    <div class="container">
-        <h2>Réalisations</h2>
-        <p>Découvrez toutes mes réalisations et projets détaillés sur une page dédiée.</p>
-        <a href="réalisations.html" class="btn">Voir mes réalisations</a>
-    </div>
-</section>
-<!-- Section Certifications-->
-<section id="certifications" class="Certifications">
-    <div class="container">
-        <h2>Certifications</h2>
-        <p>Découvrez tous mes certificats et diplômes.</p>
-        <a href="certification.html" class="btn">Voir mes Certificats</a>
-    </div>
-</section>
-
-<!-- Section Galerie--> 
-    	
-    <section id="gallery" class="gallery py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-4">Ma Galerie</h2>
-        <div id="carouselGallery" class="carousel slide" data-bs-ride="carousel">
-            <div class="carousel-inner">
-                <div class="carousel-item active">
-                    <img src="images/photo1.jpg" class="d-block w-100" alt="Photo de travail 1">
-                    <div class="carousel-caption d-none d-md-block">
-                        <p>Description de la photo de travail 1</p>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <img src="images/photo2.jpg" class="d-block w-100" alt="Photo de travail 2">
-                    <div class="carousel-caption d-none d-md-block">
-                        <p>Description de la photo de travail 2</p>
-                    </div>
-                </div>
-                <div class="carousel-item">
-                    <img src="images/photo3.jpg" class="d-block w-100" alt="Photo de travail 3">
-                    <div class="carousel-caption d-none d-md-block">
-                        <p>Description de la photo de travail 3</p>
-                    </div>
-                </div>
-            </div>
-            <button class="carousel-control-prev" type="button" data-bs-target="#carouselGallery" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Précédent</span>
-            </button>
-            <button class="carousel-control-next" type="button" data-bs-target="#carouselGallery" data-bs-slide="next">
-                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Suivant</span>
-            </button>
-        </div>
-    </div>
-</section>
-
-    <!-- Section Contact -->
-    <section id="contact" class="contact py-5 bg-white">
-    <div class="container">
-        <h2 class="text-center mb-4">Contactez-moi</h2>
-        <p class="text-center">Si vous avez des questions ou souhaitez discuter d'un projet, contactez-moi !</p>
-        <form class="row g-3">
-            <div class="col-md-6">
-                <label for="name" class="form-label">Nom</label>
-                <input type="text" class="form-control" id="name" required>
-            </div>
-            <div class="col-md-6">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" required>
-            </div>
-            <div class="col-12">
-                <label for="message" class="form-label">Message</label>
-                <textarea class="form-control" id="message" rows="5" required></textarea>
-            </div>
-            <div class="col-12 text-center">
-                <button type="submit" class="btn btn-primary">Envoyer</button>
-            </div>
-        </form>
-    </div>
-</section>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white py-3">
-        <div class="container text-center">
-            <p>&copy; 2025 Antoine Esse | Tous droits réservés</p>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
-    
-</body>
-</html>
+<header class="topbar"><nav class="nav wrap" aria-label="Navigation principale"><a class="brand" href="#accueil">A<span>.</span> ESSE</a><button class="menu" id="menuButton" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><div class="navlinks" id="navLinks"><a href="#profil">Profil</a><a href="#experience">Expérience</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a></div><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></header>
+<main>
+<section class="hero" id="accueil"><div class="wrap"><span class="eyebrow">Portfolio professionnel · Bénin</span><h1>Antoine <em>Esse.</em><br>La santé animale, au cœur de la performance.</h1><p class="lead">Technicien en santé animale · Auxiliaire vétérinaire · Directeur de gestion · Mentor et conseiller EasyBos. J'associe suivi sanitaire, conduite d'élevage et accompagnement des professionnels.</p><div class="hero-actions"><a class="button" href="#experience">Découvrir mon parcours ↘</a><a class="button secondary" href="#contact">Échanger avec moi</a></div><div class="hero-meta"><span><strong>Basé au Bénin</strong> · Ouidah</span><span><strong>Domaines</strong> · Santé animale & élevage</span><span><strong>Mobilité</strong> · Disponible à l'international</span></div></div></section>
+<section class="section white" id="profil"><div class="wrap"><div class="section-head"><div><span class="eyebrow">01 · Profil</span><h2>Une expertise de terrain,<br>une approche globale.</h2></div><p>De l'observation sanitaire à l'organisation de l'élevage, avec une attention constante portée au bien-être animal et à la qualité du travail.</p></div><div class="about-grid"><div class="about-copy"><p>Professionnel de la santé et de la production animales, j'ai développé un parcours associant responsabilités de gestion, suivi sanitaire en cuniculture, assistance vétérinaire et accompagnement de porteurs de projets agricoles.</p><p>Formé en santé animale, en hygiène et inspection des denrées alimentaires d'origine animale (HIDAOA), en production animale et en agrostologie, je m'intéresse à la prévention, à la qualité des pratiques et à l'amélioration du fonctionnement des exploitations.</p><div class="chips"><span class="chip">Santé animale</span><span class="chip">Cuniculture</span><span class="chip">Gestion d'exploitation</span><span class="chip">Conseil & mentorat</span></div></div><aside class="note"><strong>Mon fil conducteur</strong><p>Relier les exigences sanitaires aux réalités techniques et organisationnelles des élevages, et accompagner les équipes dans la mise en œuvre de pratiques rigoureuses et durables.</p></aside></div></div></section>
+<section class="section" id="experience"><div class="wrap"><div class="section-head"><div><span class="eyebrow">02 · Expérience</span><h2>Expériences professionnelles.</h2></div><p>Des fonctions complémentaires autour des soins, de la conduite d'élevage, de la gestion et du développement des compétences.</p></div><div class="timeline">
+<article class="job"><div class="job-date">En cours</div><div><h3>Technicien de santé en cuniculture</h3><div class="job-org">AFRIK'SLAPIN · Ouidah, Bénin</div><ul><li>Soins quotidiens et suivi sanitaire des lapins.</li><li>Formation, encadrement et accompagnement des équipes sur le terrain.</li><li>Amélioration continue des pratiques d'élevage et de la gestion de la production.</li></ul></div></article>
+<article class="job"><div class="job-date">En cours</div><div><h3>Mentor et conseiller en pilotage de performance — EasyBos</h3><div class="job-org">CAEI-Bénin</div><ul><li>Animation de sessions théoriques et pratiques sur les techniques d'élevage avec la méthodologie EasyBos.</li><li>Accompagnement personnalisé des porteurs de projets, de l'implantation au démarrage de leur exploitation.</li><li>Conseil en suivi de performance, viabilité et bonne gouvernance des nouvelles installations.</li><li>Mise en relation professionnelle et appui à l'insertion des nouveaux éleveurs sur le marché.</li></ul></div></article>
+<article class="job"><div class="job-date">Expérience antérieure</div><div><h3>Auxiliaire vétérinaire</h3><div class="job-org">Clinique vétérinaire LECABEL · Azové, Bénin</div><ul><li>Assistance vétérinaire lors des consultations et des interventions.</li><li>Contribution à l'identification, au diagnostic et au traitement des maladies animales courantes.</li><li>Gestion des dossiers médicaux et suivi administratif de la clinique.</li></ul></div></article>
+<article class="job"><div class="job-date">Parcours de gestion</div><div><h3>Directeur de gestion</h3><p>Expérience en gestion mentionnée dans mon parcours professionnel.</p></div></article>
+</div></div></section>
+<section class="section dark" id="competences"><div class="wrap"><div class="section-head"><div><span class="eyebrow">03 · Compétences</span><h2>Des compétences<br>au service du vivant.</h2></div><p>Un socle technique complété par des capacités de gestion, d'organisation, d'analyse et de transmission.</p></div><div class="skills-grid">
+<article class="skill"><span class="num">01 / SANTÉ</span><h3>Santé animale</h3><p>Contrôle des maladies d'élevage, santé et bien-être animal, assistance aux mises bas, assistance vétérinaire, biosécurité, hygiène et premiers secours.</p></article>
+<article class="skill"><span class="num">02 / PRODUCTION</span><h3>Élevage & production</h3><p>Élevage de lapins, systèmes d'élevage, nutrition animale, entretien des pâtures, gestion d'exploitation et production agronomique.</p></article>
+<article class="skill"><span class="num">03 / GESTION</span><h3>Pilotage & accompagnement</h3><p>Méthodologie EasyBos, formation, mentorat, suivi de performance, dossiers médicaux et outils bureautiques Word et Excel.</p></article>
+</div></div></section>
+<section class="section white" id="formation"><div class="wrap"><div class="section-head"><div><span class="eyebrow">04 · Formation</span><h2>Formation & langues.</h2></div><p>Une formation agricole et technique orientée vers la santé animale et les systèmes de production.</p></div>
+<div class="education"><article class="edu"><h3>DEAT — Diplôme d'Études Agricoles Tropicales</h3><p>Niveau 4 du Cadre européen des certifications (CEC) · Lycée Technique Agricole BSAA, Couffo, Bénin.<br>Santé animale, HIDAOA, production animale et agrostologie.</p></article></div>
+<div style="height:34px"></div><h3 style="font-size:1.2rem;margin-bottom:16px">Langues</h3><div class="languages"><div class="language"><strong>Français</strong><span>Langue maternelle</span></div><div class="language"><strong>Espagnol</strong><span>Compréhension orale B1 · Compréhension écrite B1 · Expression orale B1 · Interaction orale B2 · Écrit A2</span></div><div class="language"><strong>Anglais</strong><span>Compréhension orale A1 · Compréhension écrite A1 · Expression orale A2 · Interaction orale A2 · Écrit A2</span></div></div></div></section>
+<section class="section" id="contact"><div class="wrap"><div class="contact-panel"><div><span class="eyebrow">05 · Contact</span><h2>Parlons de vos projets.</h2><p>Vous recherchez un profil en santé animale, en production, en gestion ou en accompagnement d'élevage ? Je suis disponible pour échanger sur des opportunités professionnelles, y compris à l'international.</p></div><a class="button" href="mailto:antoinekodokpo@yahoo.com">Envoyer un e-mail ↗</a></div></div></section>
+</main><footer><div class="wrap footer-inner"><span>© <span id="year"></span> Antoine Esse. Tous droits réservés.</span><span class="small-note">Santé animale · Production · Gestion · Accompagnement</span></div></footer>
+<script>const menuButton=document.getElementById('menuButton');const navLinks=document.getElementById('navLinks');menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}));document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
