@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Antoine Esse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Quicksand:wght@500;600;700&display=swap">
@@ -75,6 +80,7 @@ a { color: inherit; }
 .menu a { font: clamp(1.4rem, 7vw, 2.2rem)/1.1 var(--f-display); text-decoration: none; color: var(--cream); text-shadow: 3px 3px 0 rgba(0, 0, 0, .3); }
 .menu a:nth-child(2n) { color: var(--teal); }
 .menu a:hover { color: var(--orange); }
+.menu[hidden] { display: none; }
 .menu .close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 16px); right: max(18px, env(safe-area-inset-right, 0px)); }
 
 /* Hero */
@@ -161,6 +167,9 @@ footer { text-align: center; color: var(--muted); padding-block: 40px 140px; fon
   .sway, .badge-logo .spin { animation: none; }
 }
 </style>
+
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -458,3 +467,5 @@ footer { text-align: center; color: var(--muted); padding-block: 40px 140px; fon
   sync();
 })();
 </script>
+</body>
+</html>
