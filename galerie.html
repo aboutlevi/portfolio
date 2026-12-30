@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie · Antoine Esse</title><link rel="icon" href="photo.png">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7f2;--card:#fff;--ink:#1d2a22;--acc:#1f6b47}
+@media(prefers-color-scheme:dark){:root{--bg:#111713;--card:#1b241e;--ink:#e8efe9;--acc:#7fd1a6}}
+body{margin:0 auto;max-width:900px;padding:18px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:var(--acc)}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden}
+img,video{width:100%;display:block}figcaption{padding:8px 10px;font-size:.85rem}
+</style>
+<p><a href="index.html" id="back"></a></p><main id="main"></main>
+<script>
+// Pour ajouter un média : envoyez le fichier sur GitHub, puis ajoutez ["nom-du-fichier.jpg","Légende"] dans la bonne liste.
+// Photos .jpg/.png, vidéos .mp4, attestations et diplômes en image ou .pdf.
+var MEDIA = [
+ [ /* application */ ["app-maternite-1.jpg","RabbitFarm Pro · Maternité"],["app-engraissement.jpg","RabbitFarm Pro · Engraissement"],["app-actions.jpg","RabbitFarm Pro · Actions"] ],
+ [ /* photos et vidéos de terrain */ ],
+ [ /* attestations et diplômes */ ]
+];
+var T={fr:["Retour au portfolio","Mon application","Sur le terrain","Attestations et diplômes","Bientôt disponible"],
+it:["Torna al portfolio","La mia applicazione","Sul campo","Attestati e diplomi","Prossimamente"],
+es:["Volver al portafolio","Mi aplicación","Sobre el terreno","Certificados y títulos","Próximamente"],
+en:["Back to portfolio","My app","In the field","Certificates and diplomas","Coming soon"],
+de:["Zurück zum Portfolio","Meine App","Vor Ort","Bescheinigungen und Abschlüsse","Demnächst"]};
+var l="fr";try{l=localStorage.getItem("ae-lang")||"fr"}catch(e){}
+if(!T[l])l="fr";var t=T[l];document.documentElement.lang=l;
+back.textContent="← "+t[0];
+function el(n,p){var e=document.createElement(n);p.appendChild(e);return e}
+MEDIA.forEach(function(list,i){
+ el("h2",main).textContent=t[i+1];
+ if(!list.length){el("p",main).textContent=t[4];return}
+ var g=el("div",main);g.className="grid";
+ list.forEach(function(m){
+  var f=el("figure",g),src=m[0];
+  if(/\.mp4$/i.test(src)){var v=el("video",f);v.src=src;v.controls=true;v.preload="metadata"}
+  else{var a=el("a",f);a.href=src;if(/\.pdf$/i.test(src)){a.textContent="PDF";a.style.cssText="display:block;padding:30px;text-align:center"}else{var im=el("img",a);im.src=src;im.alt=m[1];im.loading="lazy"}}
+  el("figcaption",f).textContent=m[1];
+ });
+});
+</script>

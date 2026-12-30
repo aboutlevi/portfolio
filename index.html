@@ -204,6 +204,8 @@ section.sec{padding-block:28px 6px}
 .card{padding:15px 16px;border-radius:19px}.chip{font-size:.85rem}
 .cta{padding:13px 18px;font-size:.85rem}
 }
+select#langbtn{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer}
+#langbtn option{color:#111;background:#fff}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -244,6 +246,7 @@ section.sec{padding-block:28px 6px}
   <a href="#profil"><span lang="fr">Profil</span><span lang="it">Profilo</span><span lang="es">Perfil</span><span lang="en">Profile</span><span lang="de">Profil</span></a>
   <a href="#missions"><span lang="fr">Missions</span><span lang="it">Missioni</span><span lang="es">Misiones</span><span lang="en">Experience</span><span lang="de">Einsätze</span></a>
   <a href="#projet"><span lang="fr">Projet</span><span lang="it">Progetto</span><span lang="es">Proyecto</span><span lang="en">Project</span><span lang="de">Projekt</span></a>
+  <a href="galerie.html"><span lang="fr">Galerie</span><span lang="it">Galleria</span><span lang="es">Galería</span><span lang="en">Gallery</span><span lang="de">Galerie</span></a>
   <a href="#formation"><span lang="fr">Formation</span><span lang="it">Formazione</span><span lang="es">Formación</span><span lang="en">Education</span><span lang="de">Ausbildung</span></a>
   <a href="#competences"><span lang="fr">Compétences</span><span lang="it">Competenze</span><span lang="es">Competencias</span><span lang="en">Skills</span><span lang="de">Kompetenzen</span></a>
   <a href="#langues"><span lang="fr">Langues</span><span lang="it">Lingue</span><span lang="es">Idiomas</span><span lang="en">Languages</span><span lang="de">Sprachen</span></a>
@@ -259,7 +262,7 @@ section.sec{padding-block:28px 6px}
       <text x="50" y="59" text-anchor="middle" font-family="Bungee, Arial Black, sans-serif" font-size="26" fill="#07382f">AE</text>
     </svg>
     <div class="glass-row">
-      <button type="button" class="glass" id="langbtn" aria-label="Changer de langue / Change language">IT</button>
+      <select class="glass" id="langbtn" aria-label="Langue / Language"><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option><option value="en">EN</option><option value="de">DE</option></select>
       <button type="button" class="glass" id="menubtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span class="bars"><i></i><i></i></span></button>
     </div>
   </div>
@@ -369,7 +372,7 @@ section.sec{padding-block:28px 6px}
       <article class="card">
         <div class="head"><h3>RabbitFarm Pro</h3><span class="pill">2025</span></div>
         <p><span lang="fr">J'ai conçu cette application de gestion d'élevage de lapins, ce qui m'a valu le prix de l'employé de l'année.</span><span lang="it">Ho ideato questa applicazione per la gestione dell'allevamento di conigli, che mi è valsa il premio di dipendente dell'anno.</span><span lang="es">Diseñé esta aplicación de gestión de granjas de conejos, lo que me valió el premio al empleado del año.</span><span lang="en">I designed this rabbit farm management app, which earned me the Employee of the Year award.</span><span lang="de">Ich habe diese App zur Verwaltung von Kaninchenzuchten konzipiert und wurde dafür als Mitarbeiter des Jahres ausgezeichnet.</span></p>
-        <p><a class="more" href="https://rabbitfarm-pro.vercel.app" target="_blank" rel="noopener"><span lang="fr">Ouvrir l'application</span><span lang="it">Apri l'applicazione</span><span lang="es">Abrir la aplicación</span><span lang="en">Open the app</span><span lang="de">App öffnen</span></a></p>
+        <p><a class="more" href="https://rabbitfarm-pro.vercel.app" target="_blank" rel="noopener"><span lang="fr">Ouvrir l'application</span><span lang="it">Apri l'applicazione</span><span lang="es">Abrir la aplicación</span><span lang="en">Open the app</span><span lang="de">App öffnen</span></a> · <a class="more" href="galerie.html"><span lang="fr">Voir la galerie</span><span lang="it">Guarda la galleria</span><span lang="es">Ver la galería</span><span lang="en">View the gallery</span><span lang="de">Zur Galerie</span></a></p>
       </article>
     </div>
   </section>
@@ -478,7 +481,7 @@ section.sec{padding-block:28px 6px}
   function setLang(l) {
     root.setAttribute('data-lang', l);
     root.setAttribute('lang', l);
-    langBtn.textContent = next(l).toUpperCase();
+    langBtn.value = l;
     var img = document.querySelector('.avatar img');
     if (img) img.alt = l === 'it' ? 'Ritratto di Antoine Esse' : "Portrait d'Antoine Esse";
     try { localStorage.setItem('ae-lang', l); } catch (e) {}
@@ -486,9 +489,7 @@ section.sec{padding-block:28px 6px}
   var saved = 'fr';
   try { saved = localStorage.getItem('ae-lang') || 'fr'; } catch (e) {}
   setLang(langs.indexOf(saved) > -1 ? saved : 'fr');
-  langBtn.addEventListener('click', function () {
-    setLang(next(root.getAttribute('data-lang')));
-  });
+  langBtn.addEventListener('change', function () { setLang(langBtn.value); });
 
   /* Menu */
   var menu = document.getElementById('menu'), mb = document.getElementById('menubtn');
