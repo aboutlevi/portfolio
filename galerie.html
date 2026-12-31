@@ -2,40 +2,56 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galerie · Antoine Esse</title><link rel="icon" href="photo.png">
 <style>
-:root{color-scheme:light dark;--bg:#f5f7f2;--card:#fff;--ink:#1d2a22;--acc:#1f6b47}
-@media(prefers-color-scheme:dark){:root{--bg:#111713;--card:#1b241e;--ink:#e8efe9;--acc:#7fd1a6}}
-body{margin:0 auto;max-width:900px;padding:18px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-a{color:var(--acc)}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-figure{margin:0;background:var(--card);border-radius:14px;overflow:hidden}
-img,video{width:100%;display:block}figcaption{padding:8px 10px;font-size:.85rem}
+:root{color-scheme:light dark;--bg:#f3f6f1;--card:#fff;--ink:#17261e;--mut:#5b6b61;--acc:#1b5e3f;--line:#dde5dd}
+@media(prefers-color-scheme:dark){:root{--bg:#101612;--card:#19221c;--ink:#e9f0ea;--mut:#a3b4a9;--acc:#86d6ab;--line:#2b372f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 18px 56px}
+a{color:var(--acc)}#back{font-weight:600;text-decoration:none}
+h1{font-size:2rem;line-height:1.15;margin:28px 0 6px}h2{font-size:1.25rem;margin:40px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sub{color:var(--mut);margin:0}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;text-align:center}
+.phone{display:block;width:100%;max-width:240px;margin:0 auto;aspect-ratio:9/18;border:8px solid #111;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 14px 30px #0003}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+figcaption{margin-top:18px}figcaption b{display:block;font-size:1.05rem}figcaption span{color:var(--mut);font-size:.92rem}
+.doc img,.doc video{width:100%;border-radius:12px;display:block}
+.empty{color:var(--mut);border:1px dashed var(--line);border-radius:16px;padding:22px;text-align:center;margin:0}
 </style>
-<p><a href="index.html" id="back"></a></p><main id="main"></main>
+<div class="wrap">
+<a href="index.html" id="back"></a>
+<h1 id="title">RabbitFarm Pro</h1><p class="sub" id="sub"></p>
+<main id="main"></main>
+</div>
 <script>
-// Pour ajouter un média : envoyez le fichier sur GitHub, puis ajoutez ["nom-du-fichier.jpg","Légende"] dans la bonne liste.
-// Photos .jpg/.png, vidéos .mp4, attestations et diplômes en image ou .pdf.
-var MEDIA = [
- [ /* application */ ["app-maternite-1.jpg","RabbitFarm Pro · Maternité"],["app-engraissement.jpg","RabbitFarm Pro · Engraissement"],["app-actions.jpg","RabbitFarm Pro · Actions"] ],
- [ /* photos et vidéos de terrain */ ],
- [ /* attestations et diplômes */ ]
-];
-var T={fr:["Retour au portfolio","Mon application","Sur le terrain","Attestations et diplômes","Bientôt disponible"],
-it:["Torna al portfolio","La mia applicazione","Sul campo","Attestati e diplomi","Prossimamente"],
-es:["Volver al portafolio","Mi aplicación","Sobre el terreno","Certificados y títulos","Próximamente"],
-en:["Back to portfolio","My app","In the field","Certificates and diplomas","Coming soon"],
-de:["Zurück zum Portfolio","Meine App","Vor Ort","Bescheinigungen und Abschlüsse","Demnächst"]};
+// Terrain et attestations : ajoutez ["nom-du-fichier.jpg","Légende"] (.jpg, .png, .mp4 ou .pdf).
+var FIELD = [], DOCS = [];
+var T={
+fr:["Retour au portfolio","L’application que j’ai conçue pour gérer un élevage de lapins.","Application","Sur le terrain","Attestations et diplômes","Bientôt disponible",
+ ["Maternité","Suivi des lapines et des gestations, jour par jour."],["Engraissement","Suivi des lots : effectif, poids moyen et mortalité."],["Actions rapides","Saillies, mises-bas, pesées, recettes et dépenses en un geste."]],
+it:["Torna al portfolio","L’applicazione che ho ideato per gestire un allevamento di conigli.","Applicazione","Sul campo","Attestati e diplomi","Prossimamente",
+ ["Maternità","Monitoraggio delle fattrici e delle gravidanze, giorno per giorno."],["Ingrasso","Monitoraggio dei lotti: capi, peso medio e mortalità."],["Azioni rapide","Accoppiamenti, parti, pesate, entrate e spese in un tocco."]],
+es:["Volver al portafolio","La aplicación que diseñé para gestionar una granja de conejos.","Aplicación","Sobre el terreno","Certificados y títulos","Próximamente",
+ ["Maternidad","Seguimiento de las conejas y sus gestaciones, día a día."],["Engorde","Seguimiento de lotes: número, peso medio y mortalidad."],["Acciones rápidas","Cubriciones, partos, pesajes, ingresos y gastos en un toque."]],
+en:["Back to portfolio","The app I designed to manage a rabbit farm.","App","In the field","Certificates and diplomas","Coming soon",
+ ["Breeding does","Day-by-day tracking of does and pregnancies."],["Fattening","Batch tracking: headcount, average weight and mortality."],["Quick actions","Matings, births, weigh-ins, income and expenses in one tap."]],
+de:["Zurück zum Portfolio","Die App, die ich zur Verwaltung einer Kaninchenzucht konzipiert habe.","App","Vor Ort","Bescheinigungen und Abschlüsse","Demnächst",
+ ["Zuchthäsinnen","Häsinnen und Trächtigkeiten Tag für Tag im Blick."],["Mast","Gruppenverwaltung: Tierzahl, Durchschnittsgewicht und Verluste."],["Schnellaktionen","Deckungen, Würfe, Wiegen, Einnahmen und Ausgaben mit einem Tipp."]]};
 var l="fr";try{l=localStorage.getItem("ae-lang")||"fr"}catch(e){}
 if(!T[l])l="fr";var t=T[l];document.documentElement.lang=l;
-back.textContent="← "+t[0];
-function el(n,p){var e=document.createElement(n);p.appendChild(e);return e}
-MEDIA.forEach(function(list,i){
- el("h2",main).textContent=t[i+1];
- if(!list.length){el("p",main).textContent=t[4];return}
- var g=el("div",main);g.className="grid";
+back.textContent="← "+t[0];sub.textContent=t[1];
+function el(n,p,c,x){var e=document.createElement(n);if(c)e.className=c;if(x)e.textContent=x;p.appendChild(e);return e}
+function section(name,list,app){
+ el("h2",main,"",name);
+ if(!list.length){el("p",main,"empty",t[5]);return}
+ var g=el("div",main,"grid");
  list.forEach(function(m){
-  var f=el("figure",g),src=m[0];
+  var f=el("figure",g,app?"":"doc"),src=m[0];
   if(/\.mp4$/i.test(src)){var v=el("video",f);v.src=src;v.controls=true;v.preload="metadata"}
-  else{var a=el("a",f);a.href=src;if(/\.pdf$/i.test(src)){a.textContent="PDF";a.style.cssText="display:block;padding:30px;text-align:center"}else{var im=el("img",a);im.src=src;im.alt=m[1];im.loading="lazy"}}
-  el("figcaption",f).textContent=m[1];
+  else{var a=el("a",f,app?"phone":"");a.href=src;
+   if(/\.pdf$/i.test(src))a.textContent="PDF";else{var i=el("img",a);i.src=src;i.alt=m[1];i.loading="lazy"}}
+  var c=el("figcaption",f);el("b",c,"",m[1]);if(m[2])el("span",c,"",m[2]);
  });
-});
+}
+section(t[2],["app-maternite-1.jpg","app-engraissement.jpg","app-actions.jpg"].map(function(s,i){return [s].concat(t[6+i])}),true);
+section(t[3],FIELD);section(t[4],DOCS);
 </script>
